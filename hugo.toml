@@ -6,7 +6,7 @@ enableGitInfo = true
 
 [params]
 author = "Yan Zhang"
-info = "Bits of Science, Math, and Code, In That Order"
+info = "Bits of Biology, Math, and Life"
 description = "Personal blogs on science, math, and coding"
 avatarURL = ""  # You can set a URL later
 math = true

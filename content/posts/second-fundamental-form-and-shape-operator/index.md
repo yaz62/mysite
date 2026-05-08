@@ -1,6 +1,6 @@
 +++
 title = "Second Fundamental Form, Shape Operator, And Curvature"
-date = 2025-07-09
+date = 2025-12-01
 draft = true
 tags = ["differential geometry", "curvature", "fundamental forms", "shape operator"]
 +++
