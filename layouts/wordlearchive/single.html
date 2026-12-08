@@ -1,0 +1,11 @@
+{{ define "content" }}
+<section class="container page">
+  <article>
+    <header><h1>{{ .Title }}</h1></header>
+    <p><a href="{{ "wordle-answer/" | relURL }}">Today’s Wordle answer</a></p>
+    {{ range sort site.Data.wordle.answers "date" "desc" }}
+    <div>#{{ .number }} · {{ .date }} · {{ .solution }}</div>
+    {{ end }}
+  </article>
+</section>
+{{ end }}
