@@ -1,8 +1,12 @@
 {{ define "content" }}
 {{ $style := resources.Get "dailyfive/game.css" | minify | fingerprint }}
 {{ $script := resources.Get "dailyfive/game.js" | minify | fingerprint }}
+{{ $dailyAnswer := "wordle-answer/today.json" | relURL }}
+{{ if eq site.BaseURL "https://yaz62.github.io/" }}
+  {{ $dailyAnswer = "/mysite/wordle-answer/today.json" }}
+{{ end }}
 <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
-<section class="daily-five container" data-game data-dictionary="{{ "dailyfive/guesses.txt" | relURL }}" data-daily-answer="{{ "wordle-answer/today.json" | relURL }}">
+<section class="daily-five container" data-game data-dictionary="{{ "dailyfive/guesses.txt" | relURL }}" data-daily-answer="{{ $dailyAnswer }}">
   <header class="df-header">
     <div>
       <h1>Daily Five</h1>
