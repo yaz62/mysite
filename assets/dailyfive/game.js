@@ -4,12 +4,20 @@
   const archive = document.querySelector("#df-archive");
   const date = document.querySelector("#df-date");
   const form = document.querySelector("#df-guess");
+  const entry = document.querySelector("#df-entry");
+  const currentRow = document.querySelector("#df-current");
+  const currentTiles = currentRow.querySelectorAll(".df-tile");
   const input = document.querySelector("#df-word");
-  const submit = document.querySelector("#df-submit");
+  const keyboard = document.querySelector("#df-keyboard");
+  const letterKeys = keyboard.querySelectorAll("[data-key]:not(.df-key-action)");
   const status = document.querySelector("#df-status");
   const history = document.querySelector("#df-history");
+  const remainingRows = document.querySelector("#df-remaining");
+  const resultPanel = document.querySelector("#df-result");
   const share = document.querySelector("#df-share");
   const shareText = document.querySelector("#df-share-text");
+  const shareStatus = document.querySelector("#df-share-status");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   const START = "2026-11-01";
   const DAY = 86_400_000;
@@ -48,9 +56,9 @@
     choir
   `.trim().split(/\s+/);
   const feedback = {
-    exact: { symbol: "✓", label: "in place", tile: "🟩" },
-    present: { symbol: "↻", label: "elsewhere", tile: "🟨" },
-    absent: { symbol: "−", label: "absent", tile: "⬛" },
+    exact: { label: "in place", tile: "🟩", priority: 3 },
+    present: { label: "elsewhere", tile: "🟨", priority: 2 },
+    absent: { label: "absent", tile: "⬛", priority: 1 },
   };
   let currentDate;
   let selectedDate;
@@ -86,45 +94,83 @@
     return result;
   }
 
-  function render() {
+  function renderEntry() {
+    const letters = input.value.toUpperCase();
+    currentTiles.forEach((tile, index) => {
+      tile.textContent = letters[index] ?? "";
+      tile.classList.toggle("filled", index < letters.length);
+    });
+  }
+
+  function createRow(guess) {
+    const row = document.createElement(guess ? "li" : "div");
+    row.className = "df-row";
+    const result = guess ? score(guess, answer) : [];
+
+    currentTiles.forEach((_, index) => {
+      const tile = document.createElement("span");
+      tile.className = "df-tile";
+      const state = result[index];
+      if (state) {
+        const letter = guess[index].toUpperCase();
+        tile.classList.add(state);
+        tile.setAttribute("role", "img");
+        tile.setAttribute("aria-label", letter + ", " + feedback[state].label);
+        tile.textContent = letter;
+      }
+      row.append(tile);
+    });
+    return row;
+  }
+
+  function renderKeyboard() {
+    const bestFeedback = new Map();
+    for (const guess of guesses) {
+      score(guess, answer).forEach((state, index) => {
+        const letter = guess[index];
+        const previous = bestFeedback.get(letter);
+        if (!previous || feedback[state].priority > feedback[previous].priority) {
+          bestFeedback.set(letter, state);
+        }
+      });
+    }
+    for (const key of letterKeys) {
+      const state = bestFeedback.get(key.dataset.key);
+      if (state) {
+        key.dataset.feedback = state;
+        key.setAttribute("aria-label", key.textContent + ", " + feedback[state].label);
+      } else {
+        delete key.dataset.feedback;
+        key.removeAttribute("aria-label");
+      }
+    }
+  }
+
+  function render(revealGuess = false) {
     const won = guesses.at(-1) === answer;
     finished = won || guesses.length === LIMIT;
-    input.disabled = submit.disabled = !dictionary || finished;
-    share.hidden = !finished;
+    input.disabled = keyboard.disabled = !dictionary || finished;
+    entry.hidden = finished;
+    resultPanel.hidden = !finished;
+    shareStatus.textContent = "";
     shareText.hidden = true;
+    shareText.value = "";
     status.textContent = won ? "Solved in " + guesses.length + " of " + LIMIT + "."
       : finished ? "The word was " + answer.toUpperCase() + "."
       : guesses.length ? (LIMIT - guesses.length) + " guesses left."
       : dictionary ? "" : "Loading word list…";
 
-    history.replaceChildren();
-    for (const [row, guess] of guesses.entries()) {
-      const result = score(guess, answer);
-      const attempt = document.createElement("li");
-      attempt.className = "df-attempt";
-      const label = document.createElement("span");
-      label.className = "df-attempt-number";
-      label.textContent = row + 1 + ".";
-      label.setAttribute("aria-hidden", "true");
-      attempt.append(label);
-      for (const [index, state] of result.entries()) {
-        const letter = guess[index].toUpperCase();
-        const marker = document.createElement("span");
-        marker.className = "df-mark " + state;
-        marker.setAttribute("role", "img");
-        marker.setAttribute("aria-label", letter + ", " + feedback[state].label);
-        const visible = document.createElement("span");
-        visible.setAttribute("aria-hidden", "true");
-        visible.append(letter);
-        const symbol = document.createElement("span");
-        symbol.className = "df-symbol";
-        symbol.textContent = feedback[state].symbol;
-        visible.append(symbol);
-        marker.append(visible);
-        attempt.append(marker);
-      }
-      history.append(attempt);
+    if (revealGuess) {
+      const row = createRow(guesses.at(-1));
+      if (!reducedMotion.matches) row.classList.add("df-reveal");
+      history.append(row);
+    } else {
+      history.replaceChildren(...guesses.map(createRow));
     }
+    const blankCount = LIMIT - guesses.length - (finished ? 0 : 1);
+    remainingRows.replaceChildren(...Array.from({ length: blankCount }, () => createRow()));
+    renderEntry();
+    renderKeyboard();
   }
 
   function openPuzzle(day) {
@@ -156,6 +202,27 @@
     openPuzzle(activeArchiveDate);
   }
 
+  input.addEventListener("input", () => {
+    const value = input.value.replace(/[^a-z]/gi, "").slice(0, currentTiles.length);
+    if (input.value !== value) input.value = value;
+    renderEntry();
+  });
+
+  keyboard.addEventListener("click", (event) => {
+    const key = event.target.closest("button[data-key]");
+    if (!key || input.disabled) return;
+    const start = input.selectionStart;
+    const end = input.selectionEnd;
+    if (key.dataset.key === "backspace") {
+      const from = start === end ? Math.max(0, start - 1) : start;
+      input.setRangeText("", from, end, "end");
+    } else if (input.value.length - (end - start) < currentTiles.length) {
+      input.setRangeText(key.dataset.key, start, end, "end");
+    }
+    renderEntry();
+    if (event.detail > 0) input.focus({ preventScroll: true });
+  });
+
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const previousDate = selectedDate;
@@ -164,7 +231,17 @@
     const word = input.value.trim().toLowerCase();
     if (!/^[a-z]{5}$/.test(word) || !dictionary.has(word)) {
       status.textContent = "Enter a five-letter English word.";
+      input.focus({ preventScroll: true });
       input.select();
+      if (!reducedMotion.matches) {
+        currentRow.getAnimations().forEach((animation) => animation.cancel());
+        currentRow.animate(
+          ["0", "-.6rem", ".6rem", "-.3rem", ".3rem", "0"].map((offset) => ({
+            transform: "translateX(" + offset + ")",
+          })),
+          { duration: 320, easing: "ease-out" },
+        );
+      }
       return;
     }
     guesses.push(word);
@@ -174,7 +251,8 @@
       // Keep the current round in memory if storage is blocked or full.
     }
     input.value = "";
-    render();
+    render(true);
+    if (!finished) input.focus({ preventScroll: true });
   });
 
   archive.addEventListener("submit", (event) => {
@@ -189,22 +267,21 @@
   });
 
   share.addEventListener("click", async () => {
+    const sharedDate = selectedDate;
     const result = guesses.at(-1) === answer ? guesses.length : "X";
     const rows = guesses.map((word) => score(word, answer).map((state) => feedback[state].tile).join(""));
-    const text = ["Daily Five " + number + " " + result + "/" + LIMIT, "", ...rows].join("\n");
-    if (navigator.canShare?.({ text })) {
-      try {
-        await navigator.share({ text });
-        return;
-      } catch (error) {
-        if (error.name === "AbortError") return;
-      }
-    }
+    const lines = ["Daily Five " + number + " " + result + "/" + LIMIT, "", ...rows];
+    const text = lines.join("\n");
     try {
       await navigator.clipboard.writeText(text);
-      status.textContent = "Result copied.";
+      if (sharedDate !== selectedDate) return;
+      shareText.hidden = true;
+      shareStatus.textContent = "Result copied to your clipboard. Paste it into a message or post to share.";
     } catch {
+      if (sharedDate !== selectedDate) return;
+      shareStatus.textContent = "Copy the selected result, then paste it where you want to share it.";
       shareText.value = text;
+      shareText.rows = lines.length;
       shareText.hidden = false;
       shareText.focus();
       shareText.select();

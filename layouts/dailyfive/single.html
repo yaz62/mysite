@@ -19,21 +19,39 @@
   <div class="df-card">
     <p class="df-rules">Find the five-letter word in six guesses.</p>
     <ul class="df-legend" aria-label="Feedback key">
-      <li><span class="df-mark exact" aria-hidden="true">✓</span> In place</li>
-      <li><span class="df-mark present" aria-hidden="true">↻</span> Elsewhere</li>
-      <li><span class="df-mark absent" aria-hidden="true">−</span> Absent</li>
+      <li><span class="df-swatch exact" aria-hidden="true"></span> In place</li>
+      <li><span class="df-swatch present" aria-hidden="true"></span> Elsewhere</li>
+      <li><span class="df-swatch absent" aria-hidden="true"></span> Absent</li>
     </ul>
     <form id="df-guess" autocomplete="off">
-      <label for="df-word">Your guess</label>
-      <div class="df-controls">
-        <input type="text" id="df-word" maxlength="5" spellcheck="false" autocapitalize="none" autocomplete="off" inputmode="text" enterkeyhint="go" disabled>
-        <button type="submit" id="df-submit" disabled>Guess</button>
+      <div class="df-board">
+        <ol id="df-history" aria-label="Your guesses"></ol>
+        <div id="df-entry" class="df-entry">
+          <div id="df-current" class="df-row" aria-hidden="true">
+            {{ range seq 5 }}<span class="df-tile"></span>{{ end }}
+          </div>
+          <input type="text" id="df-word" aria-label="Your guess" aria-describedby="df-status" spellcheck="false" autocapitalize="none" autocomplete="off" inputmode="none" enterkeyhint="go" disabled>
+        </div>
+        <div id="df-remaining" aria-hidden="true"></div>
       </div>
+      <fieldset id="df-keyboard" aria-label="On-screen keyboard" disabled>
+        {{ range slice "qwertyuiop" "asdfghjkl" "zxcvbnm" }}
+          <div class="df-keyboard-row">
+            {{ if eq . "zxcvbnm" }}<button class="df-key df-key-action" type="submit">Enter</button>{{ end }}
+            {{ range split . "" }}
+              <button class="df-key" type="button" data-key="{{ . }}">{{ upper . }}</button>
+            {{ end }}
+            {{ if eq . "zxcvbnm" }}<button class="df-key df-key-action" type="button" data-key="backspace" aria-label="Backspace">⌫</button>{{ end }}
+          </div>
+        {{ end }}
+      </fieldset>
     </form>
     <p id="df-status" role="status"></p>
-    <ol id="df-history" aria-label="Your guesses"></ol>
-    <button type="button" id="df-share" hidden>Share result</button>
-    <textarea id="df-share-text" aria-label="Spoiler-free share text" rows="8" readonly hidden></textarea>
+    <div id="df-result" hidden>
+      <button type="button" id="df-share">Share result</button>
+      <p id="df-share-status" role="status"></p>
+      <textarea id="df-share-text" aria-label="Spoiler-free result to copy" rows="3" readonly hidden></textarea>
+    </div>
     <noscript>Enable JavaScript to play Daily Five.</noscript>
   </div>
 </section>
