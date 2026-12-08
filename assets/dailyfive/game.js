@@ -333,7 +333,7 @@
     if (!dictionary.has(word) && word !== round.answer) {
       status.textContent = "Enter a five-letter English word.";
       input.focus({ preventScroll: true });
-      input.select();
+      input.setSelectionRange(input.value.length, input.value.length);
       if (!reducedMotion.matches) {
         currentRow.getAnimations().forEach((animation) => animation.cancel());
         currentRow.animate(
