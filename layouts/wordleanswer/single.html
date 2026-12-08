@@ -1,8 +1,8 @@
 {{ define "content" }}
-{{ $script := resources.Get "wordleanswer/lookup.js" | minify | fingerprint }}
+{{ $script := slice (resources.Get "wordleanswer/load.js") (resources.Get "wordleanswer/lookup.js") | resources.Concat "wordleanswer/bundle.js" | minify | fingerprint }}
 <section class="container page">
   <article>
-    <p id="wordle-answer-status" role="status"></p>
+    <p id="wordle-answer-status" role="status" data-apps-script-url="{{ index site.Params "wordleappsscripturl" }}"></p>
     <p id="wordle-answer-fallback" hidden><a id="wordle-nyt-source">Open today’s answer at The New York Times</a></p>
     <p><a href="{{ "wordle-answer/archive/" | relURL }}">Wordle answer archive</a></p>
   </article>

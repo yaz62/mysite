@@ -5,6 +5,7 @@ theme = "hugo-coder"
 enableGitInfo = true
 
 [params]
+wordleAppsScriptURL = "https://script.google.com/macros/s/AKfycbxxWrTvPaccoyhu_GMExh9pBA23tK2GhhprolfJ2O-2GGi8RpqPOTuY2TEhER-JgZb2Vw/exec"
 author = "Yan Zhang"
 info = "Bits of Biology, Math, and Life"
 description = "Personal blogs on science, math, and coding"

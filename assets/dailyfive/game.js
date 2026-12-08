@@ -232,16 +232,7 @@
     };
     activate(nextRound);
     try {
-      const response = await fetch(game.dataset.dailyAnswer, {
-        cache: "no-store",
-        signal: AbortSignal.timeout(10_000),
-      });
-      if (!response.ok) throw new Error("Daily answer unavailable");
-      const data = await response.json();
-      if (data?.date !== day || !Number.isInteger(data.number)
-          || typeof data.solution !== "string" || !/^[A-Z]{5}$/.test(data.solution)) {
-        throw new Error("Daily answer unavailable for this date");
-      }
+      const data = await loadWordleAnswer(day, game.dataset.appsScriptUrl, game.dataset.dailyAnswer);
       if (round !== nextRound) return;
       const answer = data.solution.toLowerCase();
       const saved = readSaved(nextRound.key);
