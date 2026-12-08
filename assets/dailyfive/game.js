@@ -189,7 +189,7 @@
     shareText.value = "";
     status.textContent = won ? "Solved in " + guesses.length + " of " + LIMIT + "."
       : finished ? "The word was " + answer.toUpperCase() + "."
-      : unavailable ? "Today’s puzzle is unavailable. Try again shortly."
+      : unavailable ? "Could not load today’s Wordle answer. Try again shortly."
       : !answer ? "Loading today’s puzzle…"
       : dictionaryFailed ? "Could not load the word list. Reload to try again."
       : !dictionary ? "Loading word list…"
