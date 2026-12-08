@@ -382,7 +382,7 @@
     const result = guesses.at(-1) === answer ? guesses.length : "X";
     const rows = guesses.map((word) => score(word, answer).map((state) => feedback[state].tile).join(""));
     const title = kind === "practice" ? "Wordle Practice"
-      : kind === "archive" ? "Wordle Practice · " + label : "Wordle #" + number;
+      : kind === "archive" ? "Wordle Practice · " + label : "Wordle #" + number.toLocaleString("en-US");
     const lines = [title + " " + result + "/" + LIMIT, "", ...rows];
     const text = lines.join("\n");
     try {
