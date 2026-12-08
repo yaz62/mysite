@@ -1,6 +1,6 @@
 +++
 title = "Daily Five"
-description = "A daily five-letter word puzzle with an archive."
+description = "Play today's five-letter word puzzle or start an unlimited practice round."
 type = "dailyfive"
 url = "/word-game/"
 [menus.main]

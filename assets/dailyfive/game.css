@@ -52,6 +52,19 @@
   padding: clamp(1.3rem, 4vw, 2.6rem);
 }
 .df-controls { display: flex; align-items: center; gap: .7rem; }
+.df-modes { flex-wrap: wrap; }
+.daily-five .df-modes [aria-pressed="false"] {
+  background: var(--df-card);
+  border-color: var(--df-line);
+  color: var(--df-ink);
+}
+.df-practice-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem 2rem;
+  margin-bottom: 1.8rem;
+}
 .daily-five label { display: block; font-weight: 600; }
 .daily-five input, .daily-five button, .daily-five textarea {
   font: inherit;

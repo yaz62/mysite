@@ -2,20 +2,27 @@
 {{ $style := resources.Get "dailyfive/game.css" | minify | fingerprint }}
 {{ $script := resources.Get "dailyfive/game.js" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
-<section class="daily-five container" data-game data-dictionary="{{ "dailyfive/guesses.txt" | relURL }}">
+<section class="daily-five container" data-game data-dictionary="{{ "dailyfive/guesses.txt" | relURL }}" data-daily-answer="{{ "wordle-answer/today.json" | relURL }}">
   <header class="df-header">
     <div>
       <h1>Daily Five</h1>
       <p id="df-puzzle"></p>
     </div>
+    <div class="df-controls df-modes" role="group" aria-label="Game mode">
+      <button id="df-daily" type="button" aria-pressed="true">Daily</button>
+      <button id="df-practice" type="button" aria-pressed="false">Unlimited practice</button>
+    </div>
+  </header>
+  <div id="df-practice-controls" class="df-practice-controls" hidden>
+    <button id="df-new-practice" type="button">New practice puzzle</button>
     <form id="df-archive">
-      <label for="df-date">Puzzle archive</label>
+      <label for="df-date">Original puzzle archive</label>
       <div class="df-controls">
         <input type="date" id="df-date" required>
         <button type="submit">Open</button>
       </div>
     </form>
-  </header>
+  </div>
   <div class="df-card">
     <p class="df-rules">Find the five-letter word in six guesses.</p>
     <ul class="df-legend" aria-label="Feedback key">
@@ -47,6 +54,7 @@
       </fieldset>
     </form>
     <p id="df-status" role="status"></p>
+    <button id="df-daily-retry" type="button" hidden>Retry daily puzzle</button>
     <div id="df-result" hidden>
       <button type="button" id="df-share">Share result</button>
       <p id="df-share-status" role="status"></p>

@@ -1,6 +1,11 @@
 (() => {
   const game = document.querySelector("[data-game]");
   const puzzle = document.querySelector("#df-puzzle");
+  const dailyButton = document.querySelector("#df-daily");
+  const practiceButton = document.querySelector("#df-practice");
+  const practiceControls = document.querySelector("#df-practice-controls");
+  const newPractice = document.querySelector("#df-new-practice");
+  const retry = document.querySelector("#df-daily-retry");
   const archive = document.querySelector("#df-archive");
   const date = document.querySelector("#df-date");
   const form = document.querySelector("#df-guess");
@@ -23,7 +28,7 @@
   const DAY = 86_400_000;
   const OFFSET = 14 * 3_600_000; // Kiritimati observes UTC+14 year-round.
   const LIMIT = 6;
-  // Keep this sequence stable so old dates retain the same answers.
+  // Keep this sequence stable for the original puzzle archive.
   const answers = `
     flint grove ember plume basin chalk maple frost grain ridge
     orbit weave lemon birch piano crane linen storm slate coral
@@ -60,22 +65,46 @@
     present: { label: "elsewhere", tile: "🟨", priority: 2 },
     absent: { label: "absent", tile: "⬛", priority: 1 },
   };
-  let currentDate;
-  let selectedDate;
-  let number;
-  let answer;
-  let guesses = [];
+  const PRACTICE_KEY = "daily-five:practice";
+  let round;
+  let dailyRound;
+  let practiceRound;
   let dictionary;
+  let dictionaryFailed = false;
   let finished = false;
 
   const today = () => new Date(Date.now() + OFFSET).toISOString().slice(0, 10);
   const puzzleNumber = (day) => (Date.parse(day) - Date.parse(START)) / DAY + 1;
   const validDate = (day) => {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(day ?? "") || day < START || day > currentDate) return false;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day ?? "") || day < START || day > today()) return false;
     const parsed = new Date(day);
     return Number.isFinite(parsed.valueOf()) && parsed.toISOString().slice(0, 10) === day;
   };
-  const storageKey = () => "daily-five:" + selectedDate;
+
+  function readSaved(key) {
+    try {
+      return JSON.parse(localStorage.getItem(key));
+    } catch {
+      return null;
+    }
+  }
+
+  function restoreGuesses(saved, answer) {
+    if (!Array.isArray(saved) || saved.length > LIMIT
+        || !saved.every((word) => typeof word === "string" && /^[a-z]{5}$/.test(word))) return [];
+    const win = saved.indexOf(answer);
+    return win < 0 ? saved : saved.slice(0, win + 1);
+  }
+
+  function saveRound() {
+    const { key, answer, guesses } = round;
+    try {
+      const saved = round.kind === "archive" ? guesses : { answer, guesses };
+      localStorage.setItem(key, JSON.stringify(saved));
+    } catch {
+      // Keep the current round in memory if storage is blocked or full.
+    }
+  }
 
   function score(guess, target) {
     const remaining = [...target];
@@ -105,7 +134,7 @@
   function createRow(guess) {
     const row = document.createElement(guess ? "li" : "div");
     row.className = "df-row";
-    const result = guess ? score(guess, answer) : [];
+    const result = guess ? score(guess, round.answer) : [];
 
     currentTiles.forEach((_, index) => {
       const tile = document.createElement("span");
@@ -124,6 +153,7 @@
   }
 
   function renderKeyboard() {
+    const { answer, guesses } = round;
     const bestFeedback = new Map();
     for (const guess of guesses) {
       score(guess, answer).forEach((state, index) => {
@@ -147,18 +177,23 @@
   }
 
   function render(revealGuess = false) {
-    const won = guesses.at(-1) === answer;
+    const { answer, guesses, unavailable } = round;
+    const won = Boolean(answer) && guesses.at(-1) === answer;
     finished = won || guesses.length === LIMIT;
-    input.disabled = keyboard.disabled = !dictionary || finished;
+    input.disabled = keyboard.disabled = !answer || !dictionary || finished;
     entry.hidden = finished;
     resultPanel.hidden = !finished;
+    retry.hidden = !unavailable;
     shareStatus.textContent = "";
     shareText.hidden = true;
     shareText.value = "";
     status.textContent = won ? "Solved in " + guesses.length + " of " + LIMIT + "."
       : finished ? "The word was " + answer.toUpperCase() + "."
-      : guesses.length ? (LIMIT - guesses.length) + " guesses left."
-      : dictionary ? "" : "Loading word list…";
+      : unavailable ? "Today’s puzzle is unavailable. Try again shortly."
+      : !answer ? "Loading today’s puzzle…"
+      : dictionaryFailed ? "Could not load the word list. Reload to try again."
+      : !dictionary ? "Loading word list…"
+      : guesses.length ? (LIMIT - guesses.length) + " guesses left." : "";
 
     if (revealGuess) {
       const row = createRow(guesses.at(-1));
@@ -173,33 +208,99 @@
     renderKeyboard();
   }
 
-  function openPuzzle(day) {
-    currentDate = today();
-    selectedDate = validDate(day) ? day : currentDate;
-    number = puzzleNumber(selectedDate);
-    answer = answers[(number - 1) % answers.length];
+  function activate(nextRound) {
+    round = nextRound;
+    const daily = round.kind === "daily";
+    dailyButton.setAttribute("aria-pressed", daily);
+    practiceButton.setAttribute("aria-pressed", !daily);
+    practiceControls.hidden = daily;
     date.min = START;
-    date.max = currentDate;
-    date.value = selectedDate;
+    date.max = today();
     input.value = "";
-    puzzle.textContent = "#" + number + " · " + selectedDate;
-    guesses = [];
-    try {
-      const saved = JSON.parse(localStorage.getItem(storageKey()));
-      if (Array.isArray(saved) && saved.length <= LIMIT && saved.every((word) => /^[a-z]{5}$/.test(word))) {
-        const win = saved.indexOf(answer);
-        guesses = win < 0 ? saved : saved.slice(0, win + 1);
-      }
-    } catch {
-      // The current puzzle remains playable with storage disabled.
-    }
+    puzzle.textContent = round.label;
     render();
   }
 
+  async function openDaily() {
+    const day = today();
+    if (dailyRound?.day === day && dailyRound.answer) {
+      activate(dailyRound);
+      return;
+    }
+    const nextRound = {
+      kind: "daily", day, key: "daily-five:wordle:" + day, label: day, guesses: [],
+    };
+    activate(nextRound);
+    try {
+      const response = await fetch(game.dataset.dailyAnswer, {
+        cache: "no-store",
+        signal: AbortSignal.timeout(10_000),
+      });
+      if (!response.ok) throw new Error("Daily answer unavailable");
+      const data = await response.json();
+      if (data?.date !== day || !Number.isInteger(data.number)
+          || typeof data.solution !== "string" || !/^[A-Z]{5}$/.test(data.solution)) {
+        throw new Error("Daily answer unavailable for this date");
+      }
+      if (round !== nextRound) return;
+      const answer = data.solution.toLowerCase();
+      const saved = readSaved(nextRound.key);
+      nextRound.answer = answer;
+      nextRound.guesses = saved?.answer === answer ? restoreGuesses(saved.guesses, answer) : [];
+      nextRound.number = data.number;
+      nextRound.label = "#" + nextRound.number + " · " + day;
+      dailyRound = nextRound;
+    } catch {
+      if (round !== nextRound) return;
+      nextRound.unavailable = true;
+    }
+    puzzle.textContent = nextRound.label;
+    render();
+  }
+
+  function openPractice(fresh = false) {
+    const saved = practiceRound ?? readSaved(PRACTICE_KEY);
+    let answer = saved?.answer;
+    let guesses = [];
+    if (fresh || !answers.includes(answer)) {
+      const previous = round?.answer ?? answer;
+      const choices = answers.filter((word) => word !== previous);
+      answer = choices[Math.floor(Math.random() * choices.length)];
+    } else {
+      guesses = restoreGuesses(saved.guesses, answer);
+    }
+    practiceRound = {
+      kind: "practice", key: PRACTICE_KEY, label: "Practice puzzle", answer, guesses,
+    };
+    date.value = "";
+    activate(practiceRound);
+    saveRound();
+  }
+
+  function openArchive(day) {
+    const number = puzzleNumber(day);
+    const answer = answers[(number - 1) % answers.length];
+    const key = "daily-five:" + day;
+    activate({
+      kind: "archive", key, label: "Original #" + number + " · " + day, answer,
+      guesses: restoreGuesses(readSaved(key), answer),
+    });
+    date.value = day;
+  }
+
+  function updateLocation(mode, day) {
+    const url = new URL(window.location.href);
+    url.searchParams.delete("mode");
+    url.searchParams.delete("date");
+    if (mode === "practice") url.searchParams.set("mode", mode);
+    if (day) url.searchParams.set("date", day);
+    window.history.replaceState(null, "", url);
+  }
+
   function updateDate() {
-    if (currentDate === today()) return;
-    const activeArchiveDate = selectedDate === currentDate ? null : selectedDate;
-    openPuzzle(activeArchiveDate);
+    const day = today();
+    date.max = day;
+    if (round.kind === "daily" && round.day !== day) openDaily();
   }
 
   input.addEventListener("input", () => {
@@ -225,11 +326,11 @@
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    const previousDate = selectedDate;
+    const previousRound = round;
     updateDate();
-    if (!dictionary || finished || previousDate !== selectedDate) return;
+    if (previousRound !== round || input.disabled) return;
     const word = input.value.trim().toLowerCase();
-    if (!/^[a-z]{5}$/.test(word) || !dictionary.has(word)) {
+    if (!dictionary.has(word) && word !== round.answer) {
       status.textContent = "Enter a five-letter English word.";
       input.focus({ preventScroll: true });
       input.select();
@@ -244,41 +345,53 @@
       }
       return;
     }
-    guesses.push(word);
-    try {
-      localStorage.setItem(storageKey(), JSON.stringify(guesses));
-    } catch {
-      // Keep the current round in memory if storage is blocked or full.
-    }
+    round.guesses.push(word);
+    saveRound();
     input.value = "";
     render(true);
     if (!finished) input.focus({ preventScroll: true });
   });
 
+  dailyButton.addEventListener("click", () => {
+    if (round.kind === "daily") return;
+    updateLocation("daily");
+    openDaily();
+  });
+  practiceButton.addEventListener("click", () => {
+    if (round.kind !== "daily") return;
+    updateLocation("practice");
+    openPractice();
+  });
+  newPractice.addEventListener("click", () => {
+    updateLocation("practice");
+    openPractice(true);
+  });
+  retry.addEventListener("click", openDaily);
+
   archive.addEventListener("submit", (event) => {
     event.preventDefault();
     const day = date.value;
     if (!validDate(day)) return;
-    const url = new URL(window.location.href);
-    if (day === currentDate) url.searchParams.delete("date");
-    else url.searchParams.set("date", day);
-    window.history.replaceState(null, "", url);
-    openPuzzle(day);
+    updateLocation("practice", day);
+    openArchive(day);
   });
 
   share.addEventListener("click", async () => {
-    const sharedDate = selectedDate;
+    const sharedRound = round;
+    const { answer, guesses, kind, label, number } = sharedRound;
     const result = guesses.at(-1) === answer ? guesses.length : "X";
     const rows = guesses.map((word) => score(word, answer).map((state) => feedback[state].tile).join(""));
-    const lines = ["Daily Five " + number + " " + result + "/" + LIMIT, "", ...rows];
+    const title = kind === "practice" ? "Daily Five Practice"
+      : kind === "archive" ? "Daily Five Practice · " + label : "Daily Five #" + number;
+    const lines = [title + " " + result + "/" + LIMIT, "", ...rows];
     const text = lines.join("\n");
     try {
       await navigator.clipboard.writeText(text);
-      if (sharedDate !== selectedDate) return;
+      if (sharedRound !== round) return;
       shareText.hidden = true;
       shareStatus.textContent = "Result copied to your clipboard. Paste it into a message or post to share.";
     } catch {
-      if (sharedDate !== selectedDate) return;
+      if (sharedRound !== round) return;
       shareStatus.textContent = "Copy the selected result, then paste it where you want to share it.";
       shareText.value = text;
       shareText.rows = lines.length;
@@ -288,7 +401,11 @@
     }
   });
 
-  openPuzzle(new URLSearchParams(window.location.search).get("date"));
+  const params = new URLSearchParams(window.location.search);
+  const archiveDay = params.get("date");
+  if (validDate(archiveDay)) openArchive(archiveDay);
+  else if (params.get("mode") === "practice") openPractice();
+  else openDaily();
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) updateDate();
   });
@@ -303,5 +420,8 @@
       dictionary = new Set([...words.matchAll(/^[a-z]{5}$/gm)].map((match) => match[0]).concat(answers));
       render();
     })
-    .catch(() => { status.textContent = "Could not load the word list. Reload to try again."; });
+    .catch(() => {
+      dictionaryFailed = true;
+      render();
+    });
 })();
