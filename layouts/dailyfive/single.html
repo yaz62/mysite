@@ -1,0 +1,41 @@
+{{ define "content" }}
+{{ $style := resources.Get "dailyfive/game.css" | minify | fingerprint }}
+{{ $script := resources.Get "dailyfive/game.js" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
+<section class="daily-five container" data-game data-dictionary="{{ "dailyfive/guesses.txt" | relURL }}">
+  <header class="df-header">
+    <div>
+      <h1>Daily Five</h1>
+      <p id="df-puzzle"></p>
+    </div>
+    <form id="df-archive">
+      <label for="df-date">Puzzle archive</label>
+      <div class="df-controls">
+        <input type="date" id="df-date" required>
+        <button type="submit">Open</button>
+      </div>
+    </form>
+  </header>
+  <div class="df-card">
+    <p class="df-rules">Find the five-letter word in six guesses.</p>
+    <ul class="df-legend" aria-label="Feedback key">
+      <li><span class="df-mark exact" aria-hidden="true">✓</span> In place</li>
+      <li><span class="df-mark present" aria-hidden="true">↻</span> Elsewhere</li>
+      <li><span class="df-mark absent" aria-hidden="true">−</span> Absent</li>
+    </ul>
+    <form id="df-guess" autocomplete="off">
+      <label for="df-word">Your guess</label>
+      <div class="df-controls">
+        <input type="text" id="df-word" maxlength="5" spellcheck="false" autocapitalize="none" autocomplete="off" inputmode="text" enterkeyhint="go" disabled>
+        <button type="submit" id="df-submit" disabled>Guess</button>
+      </div>
+    </form>
+    <p id="df-status" role="status"></p>
+    <ol id="df-history" aria-label="Your guesses"></ol>
+    <button type="button" id="df-share" hidden>Share result</button>
+    <textarea id="df-share-text" aria-label="Spoiler-free share text" rows="8" readonly hidden></textarea>
+    <noscript>Enable JavaScript to play Daily Five.</noscript>
+  </div>
+</section>
+<script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" defer></script>
+{{ end }}
