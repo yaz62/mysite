@@ -14,6 +14,7 @@
   border-radius: 1.8rem;
   background: var(--df-paper);
   color: var(--df-ink);
+  touch-action: manipulation;
 }
 .colorscheme-dark .daily-five {
   --df-ink: #edf1ff;
