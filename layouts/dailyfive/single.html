@@ -14,9 +14,19 @@
     </div>
     <div class="df-controls df-modes" role="group" aria-label="Game mode">
       <button id="df-daily" type="button" aria-pressed="true">Daily</button>
+      <button id="df-nyt-archive" type="button" aria-pressed="false">Archive</button>
       <button id="df-practice" type="button" aria-pressed="false">Unlimited practice</button>
     </div>
   </header>
+  <form id="df-nyt-archive-controls" class="df-practice-controls" data-puzzles="{{ sort site.Data.wordle.answers "date" "desc" | jsonify }}" hidden>
+    <div>
+      <label for="df-nyt-puzzle">Archived NYT puzzle</label>
+      <div class="df-controls">
+        <select id="df-nyt-puzzle"></select>
+        <button type="submit">Open</button>
+      </div>
+    </div>
+  </form>
   <div id="df-practice-controls" class="df-practice-controls" hidden>
     <button id="df-new-practice" type="button">New practice puzzle</button>
     <form id="df-archive">

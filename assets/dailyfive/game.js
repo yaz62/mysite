@@ -2,6 +2,9 @@
   const game = document.querySelector("[data-game]");
   const puzzle = document.querySelector("#df-puzzle");
   const dailyButton = document.querySelector("#df-daily");
+  const nytArchiveButton = document.querySelector("#df-nyt-archive");
+  const nytArchiveControls = document.querySelector("#df-nyt-archive-controls");
+  const nytPuzzle = document.querySelector("#df-nyt-puzzle");
   const practiceButton = document.querySelector("#df-practice");
   const practiceControls = document.querySelector("#df-practice-controls");
   const newPractice = document.querySelector("#df-new-practice");
@@ -66,12 +69,16 @@
     absent: { label: "absent", tile: "⬛", priority: 1 },
   };
   const PRACTICE_KEY = "daily-five:practice";
+  const nytArchive = new Map((JSON.parse(nytArchiveControls.dataset.puzzles) ?? [])
+    .map((puzzle) => [puzzle.date, puzzle]));
   let round;
   let dailyRound;
   let practiceRound;
   let dictionary;
   let dictionaryFailed = false;
   let finished = false;
+  let archiveOptionsDay;
+  let lastNytArchiveDay;
 
   const today = () => new Date(Date.now() + OFFSET).toISOString().slice(0, 10);
   const puzzleNumber = (day) => (Date.parse(day) - Date.parse(START)) / DAY + 1;
@@ -190,6 +197,7 @@
     status.textContent = won ? "Solved in " + guesses.length + " of " + LIMIT + "."
       : finished ? "The word was " + answer.toUpperCase() + "."
       : unavailable ? "Could not load today’s Wordle answer. Try again shortly."
+      : round.kind === "nyt-archive" && !answer ? "No past NYT puzzles are available yet."
       : !answer ? "Loading today’s puzzle…"
       : dictionaryFailed ? "Could not load the word list. Reload to try again."
       : !dictionary ? "Loading word list…"
@@ -211,9 +219,12 @@
   function activate(nextRound) {
     round = nextRound;
     const daily = round.kind === "daily";
+    const nyt = round.kind === "nyt-archive";
     dailyButton.setAttribute("aria-pressed", daily);
-    practiceButton.setAttribute("aria-pressed", !daily);
-    practiceControls.hidden = daily;
+    nytArchiveButton.setAttribute("aria-pressed", nyt);
+    practiceButton.setAttribute("aria-pressed", !daily && !nyt);
+    nytArchiveControls.hidden = !nyt;
+    practiceControls.hidden = daily || nyt;
     date.min = START;
     date.max = today();
     input.value = "";
@@ -279,11 +290,47 @@
     date.value = day;
   }
 
+  function updateNytOptions(day) {
+    if (archiveOptionsDay === day) return;
+    archiveOptionsDay = day;
+    const selected = nytPuzzle.value;
+    const options = [...nytArchive.values()]
+      .filter((puzzle) => puzzle.date < day)
+      .map((puzzle) => new Option("#" + puzzle.number + " · " + puzzle.date, puzzle.date));
+    nytPuzzle.replaceChildren(...options);
+    nytPuzzle.disabled = options.length === 0;
+    nytArchiveControls.querySelector('button[type="submit"]').disabled = nytPuzzle.disabled;
+    if (options.some((option) => option.value === selected)) nytPuzzle.value = selected;
+  }
+
+  function openNytArchive(day) {
+    const currentDay = today();
+    updateNytOptions(currentDay);
+    const selectedDay = day < currentDay && nytArchive.has(day) ? day : nytPuzzle.value;
+    const selected = nytArchive.get(selectedDay);
+    lastNytArchiveDay = selected?.date;
+    updateLocation("archive", lastNytArchiveDay);
+    if (!selected) {
+      activate({ kind: "nyt-archive", label: "", guesses: [] });
+      return;
+    }
+
+    const answer = selected.solution.toLowerCase();
+    const key = "daily-five:nyt-archive:" + selected.date;
+    const saved = readSaved(key);
+    nytPuzzle.value = selected.date;
+    activate({
+      kind: "nyt-archive", key, answer, number: selected.number,
+      label: "#" + selected.number + " · " + selected.date,
+      guesses: saved?.answer === answer ? restoreGuesses(saved.guesses, answer) : [],
+    });
+  }
+
   function updateLocation(mode, day) {
     const url = new URL(window.location.href);
     url.searchParams.delete("mode");
     url.searchParams.delete("date");
-    if (mode === "practice") url.searchParams.set("mode", mode);
+    if (mode !== "daily") url.searchParams.set("mode", mode);
     if (day) url.searchParams.set("date", day);
     window.history.replaceState(null, "", url);
   }
@@ -292,6 +339,10 @@
     const day = today();
     date.max = day;
     if (round.kind === "daily" && round.day !== day) openDaily();
+    if (round.kind === "nyt-archive" && archiveOptionsDay !== day) {
+      if (round.answer) updateNytOptions(day);
+      else openNytArchive();
+    }
   }
 
   input.addEventListener("input", () => {
@@ -348,8 +399,15 @@
     updateLocation("daily");
     openDaily();
   });
+  nytArchiveButton.addEventListener("click", () => {
+    if (round.kind !== "nyt-archive") openNytArchive(lastNytArchiveDay);
+  });
+  nytArchiveControls.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (nytPuzzle.value) openNytArchive(nytPuzzle.value);
+  });
   practiceButton.addEventListener("click", () => {
-    if (round.kind !== "daily") return;
+    if (round.kind === "practice" || round.kind === "archive") return;
     updateLocation("practice");
     openPractice();
   });
@@ -394,7 +452,8 @@
 
   const params = new URLSearchParams(window.location.search);
   const archiveDay = params.get("date");
-  if (validDate(archiveDay)) openArchive(archiveDay);
+  if (params.get("mode") === "archive") openNytArchive(archiveDay);
+  else if (validDate(archiveDay)) openArchive(archiveDay);
   else if (params.get("mode") === "practice") openPractice();
   else openDaily();
   document.addEventListener("visibilitychange", () => {

@@ -67,7 +67,7 @@
   margin-bottom: 1.8rem;
 }
 .daily-five label { display: block; font-weight: 600; }
-.daily-five input, .daily-five button, .daily-five textarea {
+.daily-five input, .daily-five select, .daily-five button, .daily-five textarea {
   font: inherit;
   border: 1px solid var(--df-line);
   border-radius: .55rem;
