@@ -299,7 +299,6 @@
       .map((puzzle) => new Option("#" + puzzle.number + " · " + puzzle.date, puzzle.date));
     nytPuzzle.replaceChildren(...options);
     nytPuzzle.disabled = options.length === 0;
-    nytArchiveControls.querySelector('button[type="submit"]').disabled = nytPuzzle.disabled;
     if (options.some((option) => option.value === selected)) nytPuzzle.value = selected;
   }
 
@@ -402,8 +401,7 @@
   nytArchiveButton.addEventListener("click", () => {
     if (round.kind !== "nyt-archive") openNytArchive(lastNytArchiveDay);
   });
-  nytArchiveControls.addEventListener("submit", (event) => {
-    event.preventDefault();
+  nytPuzzle.addEventListener("change", () => {
     if (nytPuzzle.value) openNytArchive(nytPuzzle.value);
   });
   practiceButton.addEventListener("click", () => {
