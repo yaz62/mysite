@@ -6,7 +6,7 @@
   {{ $dailyAnswer = "/mysite/wordle-answer/today.json" }}
 {{ end }}
 <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
-<section class="daily-five container" data-game data-dictionary="{{ "dailyfive/guesses.txt" | relURL }}" data-daily-answer="{{ $dailyAnswer }}" data-apps-script-url="{{ index site.Params "wordleappsscripturl" }}">
+<section class="daily-five container" data-game data-dictionary="{{ "dailyfive/guesses.txt" | relURL }}?v=wow24" data-daily-answer="{{ $dailyAnswer }}" data-apps-script-url="{{ index site.Params "wordleappsscripturl" }}">
   <header class="df-header">
     <div>
       <h1>Daily Five</h1>
