@@ -3,9 +3,9 @@
 <section class="container page">
   <article>
     <h1>{{ .Title }}</h1>
-    <p>Checks whether this browser can load today’s puzzle directly from Google Apps Script. Runs every five minutes while this page is open.</p>
-    <p id="wordle-health-result" role="status" data-state="pending" data-apps-script-url="{{ index site.Params "wordleappsscripturl" }}">Checking the connection…</p>
-    <p>Last check <time id="wordle-health-time">pending</time></p>
+    <p>Use Check now to see whether this browser can load today’s puzzle directly from Google Apps Script.</p>
+    <p id="wordle-health-result" role="status" data-state="idle" data-apps-script-url="{{ index site.Params "wordleappsscripturl" }}">Ready to check.</p>
+    <p>Last check <time id="wordle-health-time">none</time></p>
     <button id="wordle-health-retry" type="button">Check now</button>
     <noscript>Enable JavaScript to run this check.</noscript>
   </article>
