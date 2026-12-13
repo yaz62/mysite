@@ -41,11 +41,15 @@ jobs:
         run: node scripts/fetch-wordle-answer.mjs --quiet
         continue-on-error: ${{ github.event_name != 'schedule' }}
 
-      - name: Save the Wordle answer archive
+      - name: Fetch today's Connections answer
+        run: node scripts/fetch-connections-answer.mjs --quiet
+        continue-on-error: true
+
+      - name: Save the puzzle answer archives
         run: |
-          if ! git diff --quiet -- data/wordle/answers.json; then
-            git add -- data/wordle/answers.json
-            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Archive Wordle answers"
+          if ! git diff --quiet -- data/wordle/answers.json data/connections/answers.json; then
+            git add -- data/wordle/answers.json data/connections/answers.json
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Archive daily puzzle answers"
             git push origin HEAD:main
           fi
 

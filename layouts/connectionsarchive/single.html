@@ -1,0 +1,16 @@
+{{ define "content" }}
+<section class="container page">
+  <article>
+    <header><h1>{{ .Title }}</h1></header>
+    <p><a href="{{ "connections-answer/" | relURL }}">Today’s Connections answer</a></p>
+    {{ range sort site.Data.connections.answers "date" "desc" }}
+      <details>
+        <summary>#{{ .number }} · {{ .date }}</summary>
+        {{ partial "connections/groups.html" .groups }}
+      </details>
+    {{ else }}
+      <p>No puzzles have been archived yet.</p>
+    {{ end }}
+  </article>
+</section>
+{{ end }}

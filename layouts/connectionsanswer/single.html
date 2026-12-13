@@ -1,0 +1,20 @@
+{{ define "content" }}
+{{ $script := resources.Get "connectionsanswer/lookup.js" | minify | fingerprint }}
+{{ $date := time.Format "2006-01-02" (time.In "Pacific/Kiritimati" now) }}
+<section class="container page">
+  <article>
+    <header><h1>{{ .Title }}</h1></header>
+    <p id="connections-answer-status" role="status">Today’s puzzle is pending. Dates use Kiritimati time (UTC+14).</p>
+    {{ range where site.Data.connections.answers "date" $date }}
+      {{ $json := resources.FromString "connections-answer/today.json" (printf "%s\n" (. | jsonify)) }}
+      {{ $json.Publish }}
+      <details id="connections-answer" data-date="{{ .date }}" data-number="{{ .number }}" hidden>
+        <summary>Reveal answers</summary>
+        {{ partial "connections/groups.html" .groups }}
+      </details>
+    {{ end }}
+    <p><a href="{{ "connections-answer/archive/" | relURL }}">Connections answer archive</a></p>
+  </article>
+</section>
+<script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" defer></script>
+{{ end }}

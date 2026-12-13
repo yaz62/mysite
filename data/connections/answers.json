@@ -1,0 +1,102 @@
+[
+  {
+    "date": "2026-12-12",
+    "number": 1280,
+    "groups": [
+      {
+        "color": "Yellow",
+        "difficulty": 1,
+        "category": "PERSONAL WELL-BEING",
+        "words": [
+          "BENEFIT",
+          "GOOD",
+          "INTEREST",
+          "SAKE"
+        ]
+      },
+      {
+        "color": "Green",
+        "difficulty": 2,
+        "category": "VIDEO GAME PROTAGONISTS, DESCRIPTIVELY",
+        "words": [
+          "GORILLA",
+          "HEDGEHOG",
+          "PLUMBER",
+          "TOMB RAIDER"
+        ]
+      },
+      {
+        "color": "Blue",
+        "difficulty": 3,
+        "category": "LEFT, IN DIFFERENT CONTEXTS",
+        "words": [
+          "LEFT",
+          "PORT",
+          "SINISTER",
+          "WEST"
+        ]
+      },
+      {
+        "color": "Purple",
+        "difficulty": 4,
+        "category": "ENDING IN PARTS OF THE FACE",
+        "words": [
+          "DIAGNOSE",
+          "HIGHBROW",
+          "URCHIN",
+          "VERMOUTH"
+        ]
+      }
+    ]
+  },
+  {
+    "date": "2026-12-13",
+    "number": 1281,
+    "groups": [
+      {
+        "color": "Yellow",
+        "difficulty": 1,
+        "category": "\"BYE!\"",
+        "words": [
+          "CHEERIO",
+          "LATER",
+          "PEACE",
+          "TOODLES"
+        ]
+      },
+      {
+        "color": "Green",
+        "difficulty": 2,
+        "category": "FACADE",
+        "words": [
+          "COVER",
+          "DISGUISE",
+          "FRONT",
+          "SCREEN"
+        ]
+      },
+      {
+        "color": "Blue",
+        "difficulty": 3,
+        "category": "THINGS WITH FOAMY TOPS",
+        "words": [
+          "BEER",
+          "BUBBLE BATH",
+          "CAPPUCCINO",
+          "WHITECAP"
+        ]
+      },
+      {
+        "color": "Purple",
+        "difficulty": 4,
+        "category": "KINDS OF GOGGLES",
+        "words": [
+          "NIGHT VISION",
+          "SAFETY",
+          "SKI",
+          "SWIMMING"
+        ]
+      }
+    ]
+  }
+]

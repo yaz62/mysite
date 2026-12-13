@@ -1,0 +1,5 @@
+<ol>
+  {{ range . }}
+  <li><strong>{{ .color }} · {{ .category }}</strong><br>{{ delimit .words ", " }}</li>
+  {{ end }}
+</ol>
