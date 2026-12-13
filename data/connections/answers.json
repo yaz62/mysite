@@ -98,5 +98,55 @@
         ]
       }
     ]
+  },
+  {
+    "date": "2026-12-14",
+    "number": 1282,
+    "groups": [
+      {
+        "color": "Yellow",
+        "difficulty": 1,
+        "category": "KITCHEN GADGETS",
+        "words": [
+          "MANDOLINE",
+          "PARER",
+          "PESTLE",
+          "SIEVE"
+        ]
+      },
+      {
+        "color": "Green",
+        "difficulty": 2,
+        "category": "OLD-TIMEY EXPRESSIONS OF DISMISSAL",
+        "words": [
+          "BAH",
+          "HARRUMPH",
+          "POOH",
+          "PSHAW"
+        ]
+      },
+      {
+        "color": "Blue",
+        "difficulty": 3,
+        "category": "THINGS BURNED FOR SCENT",
+        "words": [
+          "MYRRH",
+          "PALO SANTO",
+          "SAGE",
+          "SANDALWOOD"
+        ]
+      },
+      {
+        "color": "Purple",
+        "difficulty": 4,
+        "category": "STARTING WITH SYNONYMS FOR FORTHRIGHT",
+        "words": [
+          "CANDIDE",
+          "DIRECTORY",
+          "FRANKINCENSE",
+          "PLAINTIFF"
+        ]
+      }
+    ]
   }
 ]
