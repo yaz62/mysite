@@ -198,5 +198,55 @@
         ]
       }
     ]
+  },
+  {
+    "date": "2026-12-16",
+    "number": 1284,
+    "groups": [
+      {
+        "color": "Yellow",
+        "difficulty": 1,
+        "category": "GROUP",
+        "words": [
+          "BAND",
+          "PARTY",
+          "SQUAD",
+          "TEAM"
+        ]
+      },
+      {
+        "color": "Green",
+        "difficulty": 2,
+        "category": "MAGAZINES",
+        "words": [
+          "ESQUIRE",
+          "TIME",
+          "VARIETY",
+          "WIRED"
+        ]
+      },
+      {
+        "color": "Blue",
+        "difficulty": 3,
+        "category": "SUPER MARIO ___ GAMES",
+        "words": [
+          "BROS.",
+          "GALAXY",
+          "KART",
+          "WORLD"
+        ]
+      },
+      {
+        "color": "Purple",
+        "difficulty": 4,
+        "category": "HOMOPHONES OF WORDS MEANING \"DIMINISHES\"",
+        "words": [
+          "LESSONS",
+          "RESEEDS",
+          "TAPIRS",
+          "WAYNE'S"
+        ]
+      }
+    ]
   }
 ]
