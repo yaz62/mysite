@@ -248,5 +248,55 @@
         ]
       }
     ]
+  },
+  {
+    "date": "2026-12-17",
+    "number": 1285,
+    "groups": [
+      {
+        "color": "Yellow",
+        "difficulty": 1,
+        "category": "FAIL TO INCLUDE",
+        "words": [
+          "MISS",
+          "OMIT",
+          "OVERLOOK",
+          "SKIP"
+        ]
+      },
+      {
+        "color": "Green",
+        "difficulty": 2,
+        "category": "THINGS THAT MAKE A CLACKING SOUND",
+        "words": [
+          "KNITTING NEEDLES",
+          "MAHJONG TILES",
+          "TAP SHOES",
+          "TYPEWRITER"
+        ]
+      },
+      {
+        "color": "Blue",
+        "difficulty": 3,
+        "category": "THINGS YOU SAY WHEN YOU DO THE SAME THING AS SOMEONE ELSE",
+        "words": [
+          "GREAT MINDS",
+          "JINX",
+          "SAME",
+          "TWINS"
+        ]
+      },
+      {
+        "color": "Purple",
+        "difficulty": 4,
+        "category": "ENDING IN LIQUORS",
+        "words": [
+          "FRYE",
+          "HOPSCOTCH",
+          "REDRUM",
+          "VIRGIN"
+        ]
+      }
+    ]
   }
 ]
