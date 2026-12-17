@@ -298,5 +298,55 @@
         ]
       }
     ]
+  },
+  {
+    "date": "2026-12-18",
+    "number": 1286,
+    "groups": [
+      {
+        "color": "Yellow",
+        "difficulty": 1,
+        "category": "RELATING TO SOUND",
+        "words": [
+          "ACOUSTIC",
+          "AUDIO",
+          "PHONIC",
+          "SONIC"
+        ]
+      },
+      {
+        "color": "Green",
+        "difficulty": 2,
+        "category": "GYMNASTICS APPARATUS",
+        "words": [
+          "BARS",
+          "BEAM",
+          "HORSE",
+          "RINGS"
+        ]
+      },
+      {
+        "color": "Blue",
+        "difficulty": 3,
+        "category": "PARTS OF A TAILCOAT",
+        "words": [
+          "COLLAR",
+          "CUFFS",
+          "LAPELS",
+          "TAILS"
+        ]
+      },
+      {
+        "color": "Purple",
+        "difficulty": 4,
+        "category": "BRASS ___",
+        "words": [
+          "BAND",
+          "KNUCKLES",
+          "MONKEY",
+          "TACKS"
+        ]
+      }
+    ]
   }
 ]
