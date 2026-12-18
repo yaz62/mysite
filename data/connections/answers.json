@@ -348,5 +348,55 @@
         ]
       }
     ]
+  },
+  {
+    "date": "2026-12-19",
+    "number": 1287,
+    "groups": [
+      {
+        "color": "Yellow",
+        "difficulty": 1,
+        "category": "OPEN PUBLIC SPACES",
+        "words": [
+          "COMMON",
+          "GREEN",
+          "QUAD",
+          "SQUARE"
+        ]
+      },
+      {
+        "color": "Green",
+        "difficulty": 2,
+        "category": "SOCIAL MEDIA PIC ADD-ONS",
+        "words": [
+          "CAPTION",
+          "FILTER",
+          "STICKER",
+          "TAG"
+        ]
+      },
+      {
+        "color": "Blue",
+        "difficulty": 3,
+        "category": "RUMMAGE (AROUND)",
+        "words": [
+          "FERRET",
+          "FISH",
+          "FUMBLE",
+          "ROOT"
+        ]
+      },
+      {
+        "color": "Purple",
+        "difficulty": 4,
+        "category": "ZODIAC SIGNS WITH LAST LETTER CHANGED",
+        "words": [
+          "AQUARIUM",
+          "ARIEL",
+          "CANCEL",
+          "LEG"
+        ]
+      }
+    ]
   }
 ]
