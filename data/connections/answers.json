@@ -398,5 +398,55 @@
         ]
       }
     ]
+  },
+  {
+    "date": "2026-12-20",
+    "number": 1288,
+    "groups": [
+      {
+        "color": "Yellow",
+        "difficulty": 1,
+        "category": "BALLPARK AREAS",
+        "words": [
+          "BLEACHERS",
+          "BULLPEN",
+          "DUGOUT",
+          "MOUND"
+        ]
+      },
+      {
+        "color": "Green",
+        "difficulty": 2,
+        "category": "LIP MAKEUP FORMATS",
+        "words": [
+          "CRAYON",
+          "GLOSS",
+          "LINER",
+          "STAIN"
+        ]
+      },
+      {
+        "color": "Blue",
+        "difficulty": 3,
+        "category": "MEMBER OF A LOS ANGELES PRO SPORTS TEAM",
+        "words": [
+          "ANGEL",
+          "CLIPPER",
+          "KING",
+          "RAM"
+        ]
+      },
+      {
+        "color": "Purple",
+        "difficulty": 4,
+        "category": "STARTING WITH MINOR IMPERFECTIONS",
+        "words": [
+          "CHIPMUNK",
+          "DENTIST",
+          "DINGHY",
+          "NICKEL"
+        ]
+      }
+    ]
   }
 ]
