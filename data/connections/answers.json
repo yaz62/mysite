@@ -448,5 +448,55 @@
         ]
       }
     ]
+  },
+  {
+    "date": "2026-12-21",
+    "number": 1289,
+    "groups": [
+      {
+        "color": "Yellow",
+        "difficulty": 1,
+        "category": "INFORMAL WORDS FOR FOOD",
+        "words": [
+          "CHOW",
+          "EATS",
+          "GRUB",
+          "NOSH"
+        ]
+      },
+      {
+        "color": "Green",
+        "difficulty": 2,
+        "category": "PARTS OF A VIOLIN",
+        "words": [
+          "BRIDGE",
+          "NECK",
+          "PEGS",
+          "STRINGS"
+        ]
+      },
+      {
+        "color": "Blue",
+        "difficulty": 3,
+        "category": "GYMNASTICS JUMPS",
+        "words": [
+          "PIKE",
+          "SPLIT",
+          "STRADDLE",
+          "TUCK"
+        ]
+      },
+      {
+        "color": "Purple",
+        "difficulty": 4,
+        "category": "ANIMALS THAT CAN PRECEDE THE WORD \"HOLE\"",
+        "words": [
+          "FOX",
+          "PIGEON",
+          "RABBIT",
+          "WORM"
+        ]
+      }
+    ]
   }
 ]
