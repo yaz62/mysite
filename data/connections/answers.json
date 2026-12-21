@@ -498,5 +498,55 @@
         ]
       }
     ]
+  },
+  {
+    "date": "2026-12-22",
+    "number": 1290,
+    "groups": [
+      {
+        "color": "Yellow",
+        "difficulty": 1,
+        "category": "DEAL WITH",
+        "words": [
+          "ADDRESS",
+          "FIELD",
+          "HANDLE",
+          "TACKLE"
+        ]
+      },
+      {
+        "color": "Green",
+        "difficulty": 2,
+        "category": "BOXING PUNCHES",
+        "words": [
+          "CROSS",
+          "HOOK",
+          "JAB",
+          "UPPERCUT"
+        ]
+      },
+      {
+        "color": "Blue",
+        "difficulty": 3,
+        "category": "INTERFACE CONTROLS",
+        "words": [
+          "BUTTON",
+          "KNOB",
+          "SLIDER",
+          "SWITCH"
+        ]
+      },
+      {
+        "color": "Purple",
+        "difficulty": 4,
+        "category": "___SHOT",
+        "words": [
+          "HOT",
+          "MOON",
+          "RIM",
+          "SNAP"
+        ]
+      }
+    ]
   }
 ]
