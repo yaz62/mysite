@@ -548,5 +548,55 @@
         ]
       }
     ]
+  },
+  {
+    "date": "2026-12-23",
+    "number": 1291,
+    "groups": [
+      {
+        "color": "Yellow",
+        "difficulty": 1,
+        "category": "PIECE OF MUSIC",
+        "words": [
+          "CUT",
+          "NUMBER",
+          "SONG",
+          "TRACK"
+        ]
+      },
+      {
+        "color": "Green",
+        "difficulty": 2,
+        "category": "ASIAN CURRENCIES",
+        "words": [
+          "DONG",
+          "WON",
+          "YEN",
+          "YUAN"
+        ]
+      },
+      {
+        "color": "Blue",
+        "difficulty": 3,
+        "category": "RECURRING HARRISON FORD CHARACTERS, FAMILIARLY",
+        "words": [
+          "HAN",
+          "INDIANA",
+          "JACK",
+          "RICK"
+        ]
+      },
+      {
+        "color": "Purple",
+        "difficulty": 4,
+        "category": "STARTS OF CITRUS FRUITS",
+        "words": [
+          "CLEMENT",
+          "GRAPE",
+          "ORANG",
+          "TANG"
+        ]
+      }
+    ]
   }
 ]
