@@ -598,5 +598,55 @@
         ]
       }
     ]
+  },
+  {
+    "date": "2026-12-24",
+    "number": 1292,
+    "groups": [
+      {
+        "color": "Yellow",
+        "difficulty": 1,
+        "category": "STRETCH OF TIME",
+        "words": [
+          "CHAPTER",
+          "PERIOD",
+          "PHASE",
+          "STAGE"
+        ]
+      },
+      {
+        "color": "Green",
+        "difficulty": 2,
+        "category": "THINGS CALCULATED IN GEOMETRY",
+        "words": [
+          "ANGLE",
+          "AREA",
+          "LENGTH",
+          "VOLUME"
+        ]
+      },
+      {
+        "color": "Blue",
+        "difficulty": 3,
+        "category": "BREADMAKING VERBS",
+        "words": [
+          "BAKE",
+          "KNEAD",
+          "PROOF",
+          "SCORE"
+        ]
+      },
+      {
+        "color": "Purple",
+        "difficulty": 4,
+        "category": "ENDING IN SYNONYMS FOR \"PRUDENT\"",
+        "words": [
+          "CLOCKWISE",
+          "INSPIRATIONAL",
+          "MASSAGE",
+          "ULTRASOUND"
+        ]
+      }
+    ]
   }
 ]
