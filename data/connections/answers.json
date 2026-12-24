@@ -648,5 +648,55 @@
         ]
       }
     ]
+  },
+  {
+    "date": "2026-12-25",
+    "number": 1293,
+    "groups": [
+      {
+        "color": "Yellow",
+        "difficulty": 1,
+        "category": "FAMOUSLY UNIQUE THINGS",
+        "words": [
+          "DNA",
+          "FINGERPRINT",
+          "ZEBRA STRIPES",
+          "❄️"
+        ]
+      },
+      {
+        "color": "Green",
+        "difficulty": 2,
+        "category": "FEEL A STRONG DESIRE (FOR)",
+        "words": [
+          "ACHE",
+          "LONG",
+          "YEARN",
+          "🌲"
+        ]
+      },
+      {
+        "color": "Blue",
+        "difficulty": 3,
+        "category": "WORDS IN VERB TENSE NAMES",
+        "words": [
+          "FUTURE",
+          "PAST",
+          "PERFECT",
+          "🎁"
+        ]
+      },
+      {
+        "color": "Purple",
+        "difficulty": 4,
+        "category": "FIRST WORDS IN U.S. STATE CAPITAL NAMES",
+        "words": [
+          "BATON",
+          "LITTLE",
+          "SAINT",
+          "🎅🏻"
+        ]
+      }
+    ]
   }
 ]
