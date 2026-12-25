@@ -698,5 +698,55 @@
         ]
       }
     ]
+  },
+  {
+    "date": "2026-12-26",
+    "number": 1294,
+    "groups": [
+      {
+        "color": "Yellow",
+        "difficulty": 1,
+        "category": "NEGATIVE PREFIXES",
+        "words": [
+          "ANTI",
+          "DIS",
+          "NON",
+          "UN"
+        ]
+      },
+      {
+        "color": "Green",
+        "difficulty": 2,
+        "category": "MOVE UP AND DOWN",
+        "words": [
+          "BOB",
+          "BOP",
+          "BOUNCE",
+          "NOD"
+        ]
+      },
+      {
+        "color": "Blue",
+        "difficulty": 3,
+        "category": "KINDS OF JEANS",
+        "words": [
+          "BLUE",
+          "BOYFRIEND",
+          "MOM",
+          "SKINNY"
+        ]
+      },
+      {
+        "color": "Purple",
+        "difficulty": 4,
+        "category": "UNIT OF A POTATO-BASED SNACK",
+        "words": [
+          "CHIP",
+          "FRY",
+          "SKIN",
+          "TOT"
+        ]
+      }
+    ]
   }
 ]

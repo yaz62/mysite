@@ -93,5 +93,10 @@
     "date": "2026-12-25",
     "number": 2015,
     "solution": "SWIFT"
+  },
+  {
+    "date": "2026-12-26",
+    "number": 2016,
+    "solution": "REACT"
   }
 ]
