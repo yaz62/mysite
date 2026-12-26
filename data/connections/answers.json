@@ -748,5 +748,55 @@
         ]
       }
     ]
+  },
+  {
+    "date": "2026-12-27",
+    "number": 1295,
+    "groups": [
+      {
+        "color": "Yellow",
+        "difficulty": 1,
+        "category": "TOUGH SITUATION",
+        "words": [
+          "FIX",
+          "JAM",
+          "PICKLE",
+          "SCRAPE"
+        ]
+      },
+      {
+        "color": "Green",
+        "difficulty": 2,
+        "category": "SEEN AROUND A FIREPLACE",
+        "words": [
+          "GRATE",
+          "LOG",
+          "POKER",
+          "SCREEN"
+        ]
+      },
+      {
+        "color": "Blue",
+        "difficulty": 3,
+        "category": "THINGS A DJ MIGHT DO",
+        "words": [
+          "LOOP",
+          "MIX",
+          "SAMPLE",
+          "SCRATCH"
+        ]
+      },
+      {
+        "color": "Purple",
+        "difficulty": 4,
+        "category": "ENDING IN BINDING MATERIALS",
+        "words": [
+          "AMICABLE",
+          "EUROPE",
+          "HAYWIRE",
+          "RECORD"
+        ]
+      }
+    ]
   }
 ]
