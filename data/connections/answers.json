@@ -798,5 +798,55 @@
         ]
       }
     ]
+  },
+  {
+    "date": "2026-12-28",
+    "number": 1296,
+    "groups": [
+      {
+        "color": "Yellow",
+        "difficulty": 1,
+        "category": "SMALL BIT OF LIQUID",
+        "words": [
+          "BEAD",
+          "DROP",
+          "GLOBULE",
+          "TEAR"
+        ]
+      },
+      {
+        "color": "Green",
+        "difficulty": 2,
+        "category": "THINGS SUSPENDED OVERHEAD",
+        "words": [
+          "CHANDELIER",
+          "MISTLETOE",
+          "MOBILE",
+          "PIÑATA"
+        ]
+      },
+      {
+        "color": "Blue",
+        "difficulty": 3,
+        "category": "STRUCTURAL SUPPORTS",
+        "words": [
+          "BRACE",
+          "POST",
+          "STRUT",
+          "STUD"
+        ]
+      },
+      {
+        "color": "Purple",
+        "difficulty": 4,
+        "category": "EMBROIDERY SUPPLIES",
+        "words": [
+          "FABRIC",
+          "FLOSS",
+          "HOOP",
+          "NEEDLE"
+        ]
+      }
+    ]
   }
 ]
