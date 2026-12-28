@@ -848,5 +848,55 @@
         ]
       }
     ]
+  },
+  {
+    "date": "2026-12-29",
+    "number": 1297,
+    "groups": [
+      {
+        "color": "Yellow",
+        "difficulty": 1,
+        "category": "FRUITS",
+        "words": [
+          "CHERRY",
+          "GRAPE",
+          "ORANGE",
+          "PLUM"
+        ]
+      },
+      {
+        "color": "Green",
+        "difficulty": 2,
+        "category": "THINGS PASSED DOWN THROUGH GENERATIONS",
+        "words": [
+          "GENE",
+          "HEIRLOOM",
+          "SURNAME",
+          "TRADITION"
+        ]
+      },
+      {
+        "color": "Blue",
+        "difficulty": 3,
+        "category": "BEST DIRECTOR WINNING MOVIES OF THE 2010S",
+        "words": [
+          "BIRDMAN",
+          "GRAVITY",
+          "PARASITE",
+          "ROMA"
+        ]
+      },
+      {
+        "color": "Purple",
+        "difficulty": 4,
+        "category": "STARTING WITH COMPLAINING WORDS",
+        "words": [
+          "BEEFSTEAK",
+          "CARPET",
+          "MOANA",
+          "OBJECTIVITY"
+        ]
+      }
+    ]
   }
 ]
