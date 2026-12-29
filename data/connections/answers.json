@@ -898,5 +898,55 @@
         ]
       }
     ]
+  },
+  {
+    "date": "2026-12-30",
+    "number": 1298,
+    "groups": [
+      {
+        "color": "Yellow",
+        "difficulty": 1,
+        "category": "WITHOUT",
+        "words": [
+          "LACKING",
+          "MINUS",
+          "OUT OF",
+          "SANS"
+        ]
+      },
+      {
+        "color": "Green",
+        "difficulty": 2,
+        "category": "VERY FAST",
+        "words": [
+          "FURIOUS",
+          "LIGHTNING",
+          "METEORIC",
+          "SUPERSONIC"
+        ]
+      },
+      {
+        "color": "Blue",
+        "difficulty": 3,
+        "category": "ISLE OF ___",
+        "words": [
+          "DOGS",
+          "MAN",
+          "SKYE",
+          "WIGHT"
+        ]
+      },
+      {
+        "color": "Purple",
+        "difficulty": 4,
+        "category": "HOMOPHONES OF TERMS FOR FEMALE ANIMALS",
+        "words": [
+          "DOUGH",
+          "PHILLY",
+          "TIGRIS",
+          "YOU"
+        ]
+      }
+    ]
   }
 ]
