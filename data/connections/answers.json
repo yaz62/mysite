@@ -948,5 +948,55 @@
         ]
       }
     ]
+  },
+  {
+    "date": "2026-12-31",
+    "number": 1299,
+    "groups": [
+      {
+        "color": "Yellow",
+        "difficulty": 1,
+        "category": "TORUS-SHAPED FOOD",
+        "words": [
+          "BAGEL",
+          "CHEERIO",
+          "DONUT",
+          "ONION RING"
+        ]
+      },
+      {
+        "color": "Green",
+        "difficulty": 2,
+        "category": "HIT SONGS FROM 2003",
+        "words": [
+          "CRAZY IN LOVE",
+          "GET BUSY",
+          "HEY YA",
+          "MILKSHAKE"
+        ]
+      },
+      {
+        "color": "Blue",
+        "difficulty": 3,
+        "category": "KINDS OF BLUE",
+        "words": [
+          "MIDNIGHT",
+          "POWDER",
+          "ROBIN'S EGG",
+          "ROYAL"
+        ]
+      },
+      {
+        "color": "Purple",
+        "difficulty": 4,
+        "category": "STARTING WITH DANCE EVENTS",
+        "words": [
+          "BALL DROP",
+          "DISCO FRIES",
+          "HOP TO IT",
+          "RAVE REVIEW"
+        ]
+      }
+    ]
   }
 ]
