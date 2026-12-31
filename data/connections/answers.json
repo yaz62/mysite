@@ -998,5 +998,55 @@
         ]
       }
     ]
+  },
+  {
+    "date": "2027-01-01",
+    "number": 1300,
+    "groups": [
+      {
+        "color": "Yellow",
+        "difficulty": 1,
+        "category": "INVIGORATING ADJECTIVES",
+        "words": [
+          "BRIGHT",
+          "CLEAN",
+          "CRISP",
+          "FRESH"
+        ]
+      },
+      {
+        "color": "Green",
+        "difficulty": 2,
+        "category": "PARTS OF A MAP",
+        "words": [
+          "COMPASS",
+          "INSET",
+          "LEGEND",
+          "SCALE"
+        ]
+      },
+      {
+        "color": "Blue",
+        "difficulty": 3,
+        "category": "BUTTONS ON A STOPWATCH",
+        "words": [
+          "LAP",
+          "RESET",
+          "START",
+          "STOP"
+        ]
+      },
+      {
+        "color": "Purple",
+        "difficulty": 4,
+        "category": "ANAGRAMS",
+        "words": [
+          "LEAST",
+          "SLATE",
+          "STEAL",
+          "TALES"
+        ]
+      }
+    ]
   }
 ]
