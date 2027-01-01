@@ -1048,5 +1048,55 @@
         ]
       }
     ]
+  },
+  {
+    "date": "2027-01-02",
+    "number": 1301,
+    "groups": [
+      {
+        "color": "Yellow",
+        "difficulty": 1,
+        "category": "FLUB",
+        "words": [
+          "BLOW",
+          "BOBBLE",
+          "BUMBLE",
+          "MUFF"
+        ]
+      },
+      {
+        "color": "Green",
+        "difficulty": 2,
+        "category": "KINDS OF JARS",
+        "words": [
+          "COOKIE",
+          "MASON",
+          "SWEAR",
+          "TIP"
+        ]
+      },
+      {
+        "color": "Blue",
+        "difficulty": 3,
+        "category": "WOODWORKING TRADES",
+        "words": [
+          "CARPENTER",
+          "COOPER",
+          "JOINER",
+          "LUTHIER"
+        ]
+      },
+      {
+        "color": "Purple",
+        "difficulty": 4,
+        "category": "___MOON GETAWAYS",
+        "words": [
+          "BABY",
+          "BUDDY",
+          "HONEY",
+          "MINI"
+        ]
+      }
+    ]
   }
 ]
