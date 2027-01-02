@@ -1098,5 +1098,55 @@
         ]
       }
     ]
+  },
+  {
+    "date": "2027-01-03",
+    "number": 1302,
+    "groups": [
+      {
+        "color": "Yellow",
+        "difficulty": 1,
+        "category": "FORMAL GATHERINGS",
+        "words": [
+          "BALL",
+          "BANQUET",
+          "GALA",
+          "RECEPTION"
+        ]
+      },
+      {
+        "color": "Green",
+        "difficulty": 2,
+        "category": "MAKE MORE EXCITING, WITH \"UP\"",
+        "words": [
+          "JAZZ",
+          "JUICE",
+          "PUNCH",
+          "SPICE"
+        ]
+      },
+      {
+        "color": "Blue",
+        "difficulty": 3,
+        "category": "TV SHOWS CENTERED AROUND MUSIC",
+        "words": [
+          "EMPIRE",
+          "FAME",
+          "GLEE",
+          "NASHVILLE"
+        ]
+      },
+      {
+        "color": "Purple",
+        "difficulty": 4,
+        "category": "THINGS THAT CAN SHOW A FACE IN PROFILE",
+        "words": [
+          "CAMEO",
+          "COIN",
+          "MUG SHOT",
+          "SILHOUETTE"
+        ]
+      }
+    ]
   }
 ]
